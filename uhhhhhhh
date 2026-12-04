@@ -1,0 +1,71 @@
+
+
+
+def get_word():
+    user_input = input("Enter a 5 letter word: \n")
+    while len(user_input) != 5:
+        print("I said FIVE letters!\n")
+        user_input = input("Enter a 5 letter word: \n")
+    return user_input
+
+
+def is_digit(user_input):
+    for letter in user_input:
+        if not letter.isalpha():
+            print("nah ur taking the piss, bye\n")
+            return None
+    return user_input
+
+
+def get_right_word(user_input, guess):
+    if user_input == guess:
+        print("✅✅✅✅✅ thanks for playing\n")
+        print("shits shittty shit shit shit shit shitttttt\n")
+    else:
+        for i in range(len(guess)):
+            if user_input[i] in guess:
+                if user_input[i] == guess[i]:
+                    print(f"{user_input[i]} ✅ in the right place")
+                else:
+                    print(f"{user_input[i]} 🟨 not in right place")
+            else:
+                print(f"{user_input[i]} ⬜️ not in todays wordle")
+
+    return user_input
+
+
+
+
+
+def main():
+    print("churrrrrrrrr\n")
+    print("i have designed a game that has NEVER been designed befour\n")
+    print("i like to call it ... ✨WORDLE✨\n")
+
+    guess = "shits"
+
+    check_len = get_word()
+    check_num = is_digit(check_len)
+
+    while check_num is None:
+        check_len = get_word()
+        check_num = is_digit(check_len)
+
+    check_word = get_right_word(check_num, guess)
+
+    while check_word != guess:
+        check_len = get_word()
+        check_num = is_digit(check_len)
+
+        while check_num is None:
+            check_len = get_word()
+            check_num = is_digit(check_len)
+
+        check_word = get_right_word(check_num, guess)
+
+    print(check_word)
+
+
+main()
+
+
